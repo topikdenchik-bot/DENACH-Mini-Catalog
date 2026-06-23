@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DENACH Mini Catalog</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0d1117;
+    color:rgb(0, 225, 255);
+    font-family:Segoe UI,sans-serif;
+    padding:40px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.form{
+    background:#161b22;
+    padding:25px;
+    border-radius:16px;
+    border:1px solid #30363d;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    background:#21262d;
+    color:white;
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00c8ff;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.projects{
+    margin-top:30px;
+}
+
+.project{
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+    animation:show .4s ease;
+}
+
+.project h2{
+    margin-bottom:10px;
+}
+
+.project p{
+    color:#00d0ff;
+    margin-bottom:10px;
+}
+
+.files{
+    margin-top:15px;
+    background:#0d1117;
+    padding:15px;
+    border-radius:10px;
+}
+
+.file{
+    padding:4px 0;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>DENACH Mini Catalog</h1>
+
+<div class="form">
+
+<input
+id="name"
+placeholder="НАЗВАНИЕ ПРОЕКТА">
+
+<textarea
+id="desc"
+placeholder="ОПИСАНИЕ ПРОЕКТА"></textarea>
+
+<input
+type="file"
+id="folder"
+webkitdirectory
+multiple>
+
+<br><br>
+
+<button onclick="publishProject()">
+ГОТОВО
+</button>
+
+</div>
+
+<div class="projects" id="projects"></div>
+
+</div>
+
+<script>
+
+function publishProject(){
+
+    const files =
+    document.getElementById("folder").files;
+
+    const name =
+    document.getElementById("name").value;
+
+    const desc =
+    document.getElementById("desc").value;
+
+    if(!name){
+        alert("Введите название");
+        return;
+    }
+
+    if(files.length===0){
+        alert("Выберите папку");
+        return;
+    }
+
+    let fileList = "";
+
+    for(let file of files){
+        fileList += `
+        <div class="file">
+        📄 ${file.webkitRelativePath}
+        </div>`;
+    }
+
+    const card = `
+    <div class="project">
+
+        <h2>${name}</h2>
+
+        <p>${desc}</p>
+
+        <small>
+        📅 ${new Date().toLocaleString()}
+        </small>
+
+        <div class="files">
+            ${fileList}
+        </div>
+
+    </div>
+    `;
+
+    document
+    .getElementById("projects")
+    .insertAdjacentHTML(
+        "afterbegin",
+        card
+    );
+
+}
+
+</script>
+
+</body>
+</html>
